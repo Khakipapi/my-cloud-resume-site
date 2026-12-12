@@ -6,8 +6,8 @@ Live site: josereyes.cloud
 ## ⚡ Quick Impact Summary
 
 - ✅ Built a **production-ready AWS system** with global distribution  
-- ✅ Automated deployments using **Terraform + GitHub Actions**  
-- ✅ Designed a **serverless backend** with API Gateway, Lambda, and DynamoDB  
+- ✅ Backend defined in **Terraform**; site deployed automatically with **GitHub Actions**  
+- ✅ Designed a **serverless backend** with a Lambda Function URL, Python Lambda, and DynamoDB  
 - ✅ Applied **security best practices** (private S3, OAC, least-privilege IAM)  
 - ✅ Delivered a **scalable, professional résumé site** hosted in the cloud  
 
@@ -33,7 +33,7 @@ Here’s what this site demonstrates in action:
   The résumé is hosted on AWS S3 and delivered through CloudFront, ensuring fast, secure access worldwide.  
 
 - **Dynamic Features**  
-  A live visitor counter proves backend integration with DynamoDB, API Gateway, and Lambda.  
+  A live visitor counter proves backend integration with a Lambda Function URL, Lambda, and DynamoDB (atomic counter update).  
 
 - **Automation Behind the Scenes**  
   Each code push triggers GitHub Actions to deploy updates automatically to AWS, showing CI/CD expertise.  
@@ -53,7 +53,7 @@ CloudFront (CDN, TLS via ACM)
    │
    ├──► S3 (static site: HTML/CSS/JS)
    │
-   └──► API Gateway
+   └──► Lambda Function URL (CORS locked to josereyes.cloud)
            │
            ▼
         Lambda (Python)
@@ -62,3 +62,16 @@ CloudFront (CDN, TLS via ACM)
         DynamoDB (visitor counter)
 
 DNS: Route 53 (A/AAAA alias to CloudFront)
+
+## ✅ Quality checks
+
+Every change to `infra/` runs the **Terraform checks** workflow:
+
+- `terraform fmt -check` and `terraform validate`
+- **Checkov** security scan of the Terraform code
+
+## 🗺️ Roadmap
+
+- Bring S3, CloudFront, Route 53, ACM and DynamoDB into Terraform (`terraform import`) with remote state in S3
+- Replace stored AWS keys in GitHub Actions with **OIDC** short-lived credentials
+- Add CloudWatch alarms for Lambda errors

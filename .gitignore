@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+bin/
+lib64
+__pycache__/
+*.pyc
+pyvenv.cfg
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+packedlambda.zip
+.terraform.lock.hcl.bak
+
+# Local data from the Flask contact form (never commit personal info)
+Port_Website/database*.txt
+Port_Website/database*.csv
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
