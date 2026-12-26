@@ -20,6 +20,10 @@
 
     <!-- Theme Style -->
     <link rel="stylesheet" href="static/css/style.css">
+    <style>
+      .hero-photo { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 3px solid #D63447; margin-bottom: 20px; }
+      @media (max-width: 575.98px) { .hero-photo { width: 150px; height: 150px; } }
+    </style>
 
   </head>
   <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
@@ -88,11 +92,12 @@
       </nav>
       <!-- END nav -->
 
-      <div class="cover-v1 jarallax" style="background-image: url('static/images/Profile.jpeg');" id="home-section">
+      <div class="cover-v1 jarallax" style="background-image: url('static/images/hero-dc-skyline.jpg');" id="home-section">
         <div class="container">
           <div class="row align-items-center">
               
             <div class="col-md-7 mx-auto text-center">
+              <img src="static/images/profile-round.jpg" alt="Jose Reyes" class="hero-photo" width="480" height="480">
               <h1 class="heading gsap-reveal-hero">Reyes</h1>
               <h2 class="subheading gsap-reveal-hero">I’m Jose Reyes A Linux System Administrator Based In Washington D.C</h2>
             </div>
