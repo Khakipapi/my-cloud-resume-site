@@ -62,6 +62,7 @@ CloudFront (CDN, TLS via ACM)
         DynamoDB (visitor counter)
 
 DNS: Route 53 (A/AAAA alias to CloudFront)
+```
 
 ## ✅ Quality checks
 
