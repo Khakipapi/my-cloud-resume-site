@@ -22,6 +22,15 @@
     <link rel="stylesheet" href="static/css/style.css">
     <style>
       .hero-photo { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 3px solid #D63447; margin-bottom: 20px; }
+      .project-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      .project-img.badge-img { object-fit: contain; background: #10131f; padding: 22px; }
+      .project-text { padding: 16px 0 24px; }
+      @media (min-width: 576px) { .project-text { min-height: 205px; } .certificates .project-text { min-height: 0; } }
+      .project-text h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+      .project-text h3 a { color: #fff; }
+      .project-text p { font-size: 16px; line-height: 1.6; margin-bottom: 8px; color: #d5d8e2; }
+      .project-text .project-tools { font-size: 14px; color: #a3a9bd; }
+      .project-text .project-video { color: #ff7a89; text-decoration: underline; }
       @media (max-width: 575.98px) { .hero-photo { width: 150px; height: 150px; } }
     </style>
 
@@ -135,10 +144,11 @@
               <div class="filter-wrap">
                 <div class="filter ml-auto" id="filters">
                   <a href="#" class="active" data-filter="*">All</a>
-                  <a href="#" data-filter=".python">Python</a>
+                  <a href="#" data-filter=".cloud">Cloud</a>
                   <a href="#" data-filter=".linux">Linux</a>
+                  <a href="#" data-filter=".windows">Windows &amp; Networking</a>
+                  <a href="#" data-filter=".python">Python</a>
                   <a href="#" data-filter=".java">Java</a>
-                  <a href="#" data-filter=".devops">Devops</a>
                   <a href="#" data-filter=".certificates">Certificates</a>
                 </div>
               </div> 
@@ -147,109 +157,139 @@
 
             
             <div id="posts" class="row gutter-isotope-item">
-              <div class="item devops linux col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+              <div class="item cloud linux col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
                 <a href="https://github.com/Khakipapi/docker-on-aws-ec2" class="portfolio-item isotope-item gsap-reveal-img">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-link2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>Docker on AWS EC2</h3>
-                        <p>Docker, RHEL 10, AWS EC2, nginx, Apache, Dockerfile</p>
-                      </div>
-                    </div>
-                    <img src="static/images/docker-on-aws-ec2.png" class="lazyload  img-fluid" alt="Web page served from a custom Docker image on AWS EC2" />
-                  </a>
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/docker-on-aws-ec2.png" class="lazyload img-fluid project-img" alt="Docker on AWS EC2">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/docker-on-aws-ec2">Docker on AWS EC2</a></h3>
+                  <p>Five web containers on one Red Hat server, including an nginx image I built myself.</p>
+                  <p class="project-tools">Docker, RHEL 10, AWS EC2, nginx, Apache</p>
+                </div>
+              </div>
+
+              <div class="item cloud col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://github.com/Khakipapi/my-cloud-resume-site" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/project-cloud-resume.png" class="lazyload img-fluid project-img" alt="Cloud Resume Site">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/my-cloud-resume-site">Cloud Resume Site</a></h3>
+                  <p>This website: served from S3 and CloudFront, with a serverless visitor counter and automatic deployment.</p>
+                  <p class="project-tools">AWS, Terraform, Python, GitHub Actions</p>
+                </div>
+              </div>
+
+              <div class="item windows col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://github.com/Khakipapi/active_directory_lab" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/project-active-directory.png" class="lazyload img-fluid project-img" alt="Active Directory Lab">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/active_directory_lab">Active Directory Lab</a></h3>
+                  <p>A Windows domain with role-based groups and Group Policy, audited with PowerShell.</p>
+                  <p class="project-tools">Windows Server 2025, AD DS, PowerShell, DNS</p>
+                </div>
+              </div>
+
+              <div class="item windows col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://github.com/Khakipapi/Wireshark-Lab" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/project-wireshark.png" class="lazyload img-fluid project-img" alt="Network Analysis Lab">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/Wireshark-Lab">Network Analysis Lab</a></h3>
+                  <p>Captured and filtered live traffic to follow DNS lookups and TCP handshakes packet by packet.</p>
+                  <p class="project-tools">Wireshark, DNS, TCP/IP, HTTP/HTTPS</p>
+                  <p><a href="https://loom.com/share/87502dd747f54e799bd4f7bd1bdc5016" class="project-video">Watch the video walkthrough</a></p>
+                </div>
+              </div>
+
+              <div class="item linux col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://github.com/Khakipapi/Linux_Hogwarts_directory_management" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/project-linux-bash.png" class="lazyload img-fluid project-img" alt="Linux Permissions and Bash">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/Linux_Hogwarts_directory_management">Linux Permissions and Bash</a></h3>
+                  <p>Locked down file permissions and wrote a search script that is checked automatically on every push.</p>
+                  <p class="project-tools">Ubuntu, Bash, ShellCheck, GitHub Actions</p>
+                </div>
+              </div>
+
+              <div class="item python col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://github.com/Khakipapi/hacker-news-web-scraping/tree/master" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/hackerScrap.jpg" class="lazyload img-fluid project-img" alt="Hacker News Scraper">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/hacker-news-web-scraping/tree/master">Hacker News Scraper</a></h3>
+                  <p>A Python script that collects stories from Hacker News.</p>
+                  <p class="project-tools">Python, web scraping</p>
+                </div>
               </div>
 
               <div class="item java col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
                 <a href="https://github.com/Khakipapi/BlackJack_Sim-Capstone_Project" class="portfolio-item isotope-item gsap-reveal-img">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-link2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>BlackJack Simulator</h3>
-                        <p>Java, Agile, Kanban, CSS, HTML, Git, GitHub, IntelliJ IDEA, Object-Oriented Programming</p>
-                      </div>
-                    </div>
-                    <img src="static/images/portfolio_blackjack.png" class="lazyload  img-fluid" alt="Images" />
-                  </a>
-              </div>
-              
-
-              <div class="item python col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
-                <a href="https://github.com/Khakipapi/hacker-news-web-scraping/tree/master" class="portfolio-item isotope-item gsap-reveal-img" >
-                    <div class="overlay">
-                      <span class="wrap-icon icon-link2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>Web scraping</h3>
-                        <p>Python, Cybersecurity</p>
-                      </div>
-                    </div>
-                    <img src="static/images/hackerScrap.jpg" class="lazyload  img-fluid" alt="Images" />
-                  </a>
-              </div>
-
-              <div class="item linux col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
-                <a href="https://github.com/Khakipapi/Linux_Hogwarts_directory_management" class="portfolio-item isotope-item gsap-reveal-img" data-caption="Linux directory management">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-photo2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>Linux directory management</h3>
-                        <p>Ubuntu, Linux, Command Line</p>
-                      </div>
-                    </div>
-                    <img src="static/images/Linux_Hogwarts.png" class="lazyload  img-fluid" alt="Images" />
-                  </a>
-
-              </div>
-
-              <div class="item devops col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
-                <a href="https://github.com/Khakipapi/my-cloud-resume-site" class="portfolio-item isotope-item gsap-reveal-img" data-caption="Website using AWS">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-photo2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>Deployed Website using AWS</h3>
-                        <p>AWS, DynamoDB, S3, CloudFront, Lambda, Route 53, HTML, CSS, JavaScript, Github Actions, Terraform </p>
-                      </div>
-                    </div>
-                    <img src="static/images/StaticWebsiteAwspic.png" class="lazyload  img-fluid" alt="Images" />
-                  </a>
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/portfolio_blackjack.png" class="lazyload img-fluid project-img" alt="Blackjack Simulator">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://github.com/Khakipapi/BlackJack_Sim-Capstone_Project">Blackjack Simulator</a></h3>
+                  <p>Computer science capstone built with a five-person Agile team.</p>
+                  <p class="project-tools">Java, SQLite, Git, Agile</p>
+                </div>
               </div>
 
               <div class="item certificates col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
                 <a href="static/images/comptia-security-plus.png" class="portfolio-item isotope-item gsap-reveal-img">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-link2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>CompTIA Security+</h3>
-                        <p>Certificates</p>
-                      </div>
-                    </div>
-                    <img src="static/images/comptia-security-plus.png" class="lazyload  img-fluid" alt="CompTIA Security+ badge" />
-                  </a>
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/comptia-security-plus.png" class="lazyload img-fluid project-img badge-img" alt="CompTIA Security+">
+                </a>
+                <div class="project-text">
+                  <h3><a href="static/images/comptia-security-plus.png">CompTIA Security+</a></h3>
+                </div>
               </div>
 
               <div class="item certificates col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
-                <a href="https://www.credly.com/badges/ebe1cf4a-a0d5-4697-bbff-453afa7d805b/public_url" class="portfolio-item isotope-item gsap-reveal-img" data-caption="Certificates">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-photo2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>google-cybersecurity-professional-certificate-v2</h3>
-                        <p>Certificates</p>
-                      </div>
-                    </div>
-                    <img src="static/images/google-cybersecurity-professional-certificate-v2.png" class="lazyload  img-fluid" alt="Images" />
-                  </a>
+                <a href="https://www.credly.com/badges/bbbbb849-6f56-41cc-970f-e3b1d771a917/public_url" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/aws-certified-cloud-practitioner.png" class="lazyload img-fluid project-img badge-img" alt="AWS Certified Cloud Practitioner">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://www.credly.com/badges/bbbbb849-6f56-41cc-970f-e3b1d771a917/public_url">AWS Certified Cloud Practitioner</a></h3>
+                </div>
               </div>
+
               <div class="item certificates col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
-                <a href="https://www.credly.com/badges/bbbbb849-6f56-41cc-970f-e3b1d771a917/public_url" class="portfolio-item isotope-item gsap-reveal-img"  data-caption="Certificates">
-                    <div class="overlay">
-                      <span class="wrap-icon icon-photo2"></span>
-                      <div class="portfolio-item-content">
-                        <h3>aws-certified-cloud-practitioner</h3>
-                        <p>Certificates</p>
-                      </div>
-                    </div>
-                    <img src="static/images/aws-certified-cloud-practitioner.png" class="lazyload  img-fluid" alt="Images" />
-                  </a>
+                <a href="https://www.credly.com/badges/ebe1cf4a-a0d5-4697-bbff-453afa7d805b/public_url" class="portfolio-item isotope-item gsap-reveal-img">
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                  </div>
+                  <img src="static/images/google-cybersecurity-professional-certificate-v2.png" class="lazyload img-fluid project-img badge-img" alt="Google Cybersecurity Certificate">
+                </a>
+                <div class="project-text">
+                  <h3><a href="https://www.credly.com/badges/ebe1cf4a-a0d5-4697-bbff-453afa7d805b/public_url">Google Cybersecurity Certificate</a></h3>
+                </div>
               </div>
 
             </div>
