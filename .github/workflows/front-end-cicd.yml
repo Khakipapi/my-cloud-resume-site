@@ -31,3 +31,20 @@ jobs:
             --exclude "database*" \
             --exclude "*.md" \
             --exclude ".DS_Store"
+
+      # CloudFront keeps cached copies, so clear them or visitors see the old site
+      - name: Clear CloudFront cache
+        env:
+          SITE_DOMAIN: josereyes.cloud
+        run: |
+          set -euo pipefail
+          DIST_ID=$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, '${SITE_DOMAIN}')].Id | [0]" \
+            --output text)
+          if [ -z "$DIST_ID" ] || [ "$DIST_ID" = "None" ]; then
+            echo "::error::No CloudFront distribution found for ${SITE_DOMAIN}"
+            exit 1
+          fi
+          echo "::add-mask::$DIST_ID"
+          aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths "/*" \
+            --query "Invalidation.Status" --output text
